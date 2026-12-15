@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARGON – Midgard: World of Ice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Noto+Sans+Runic&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/host.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+      "peerjs": "https://cdn.jsdelivr.net/npm/peerjs@1.5.4/+esm"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="lobby">
+    <!-- 1) Заглавен екран: логото + ENTER -->
+    <section id="scr-title" class="scr">
+      <div class="logo">
+        <svg class="emblem" width="230" height="230" viewBox="0 0 240 240" role="img" aria-label="Argon emblem">
+          <defs><path id="ringTitle" d="M120,15 a105,105 0 1,1 -0.1,0"/></defs>
+          <circle cx="120" cy="120" r="115" fill="#0e1620" stroke="#9cc8e0" stroke-width="2"/>
+          <circle cx="120" cy="120" r="94" fill="none" stroke="#9cc8e0" stroke-width="1" opacity="0.55"/>
+          <text class="runes" fill="#cfe6f3"><textPath href="#ringTitle">ᚨᚱᚷᛟᚾ ᛫ ᛗᛁᛞᚷᚨᚱᛞ ᛫ ᚨᚱᚷᛟᚾ ᛫ ᛗᛁᛞᚷᚨᚱᛞ ᛫</textPath></text>
+          <g stroke="#ddeff8" stroke-linecap="round" fill="none"><g transform="rotate(0 120 120)"><line x1="120" y1="120" x2="120" y2="36" stroke-width="5"/><line x1="120" y1="68" x2="104" y2="54" stroke-width="3"/><line x1="120" y1="68" x2="136" y2="54" stroke-width="3"/><line x1="120" y1="48" x2="110" y2="40" stroke-width="2.5"/><line x1="120" y1="48" x2="130" y2="40" stroke-width="2.5"/></g><g transform="rotate(60 120 120)"><line x1="120" y1="120" x2="120" y2="36" stroke-width="5"/><line x1="120" y1="68" x2="104" y2="54" stroke-width="3"/><line x1="120" y1="68" x2="136" y2="54" stroke-width="3"/><line x1="120" y1="48" x2="110" y2="40" stroke-width="2.5"/><line x1="120" y1="48" x2="130" y2="40" stroke-width="2.5"/></g><g transform="rotate(120 120 120)"><line x1="120" y1="120" x2="120" y2="36" stroke-width="5"/><line x1="120" y1="68" x2="104" y2="54" stroke-width="3"/><line x1="120" y1="68" x2="136" y2="54" stroke-width="3"/><line x1="120" y1="48" x2="110" y2="40" stroke-width="2.5"/><line x1="120" y1="48" x2="130" y2="40" stroke-width="2.5"/></g><g transform="rotate(180 120 120)"><line x1="120" y1="120" x2="120" y2="36" stroke-width="5"/><line x1="120" y1="68" x2="104" y2="54" stroke-width="3"/><line x1="120" y1="68" x2="136" y2="54" stroke-width="3"/><line x1="120" y1="48" x2="110" y2="40" stroke-width="2.5"/><line x1="120" y1="48" x2="130" y2="40" stroke-width="2.5"/></g><g transform="rotate(240 120 120)"><line x1="120" y1="120" x2="120" y2="36" stroke-width="5"/><line x1="120" y1="68" x2="104" y2="54" stroke-width="3"/><line x1="120" y1="68" x2="136" y2="54" stroke-width="3"/><line x1="120" y1="48" x2="110" y2="40" stroke-width="2.5"/><line x1="120" y1="48" x2="130" y2="40" stroke-width="2.5"/></g><g transform="rotate(300 120 120)"><line x1="120" y1="120" x2="120" y2="36" stroke-width="5"/><line x1="120" y1="68" x2="104" y2="54" stroke-width="3"/><line x1="120" y1="68" x2="136" y2="54" stroke-width="3"/><line x1="120" y1="48" x2="110" y2="40" stroke-width="2.5"/><line x1="120" y1="48" x2="130" y2="40" stroke-width="2.5"/></g></g>
+          <polygon points="120,78 156,99 156,141 120,162 84,141 84,99" fill="#0e1620" stroke="#9cc8e0" stroke-width="2.5"/>
+          <g class="ansuz" stroke="#e8964a" stroke-width="9" stroke-linecap="square" fill="none"><line x1="111" y1="96" x2="111" y2="146"/><line x1="111" y1="98" x2="134" y2="113"/><line x1="111" y1="118" x2="134" y2="133"/></g>
+        </svg>
+        <div class="wordmark">ARGON</div>
+        <div class="sub-row"><span class="rule"></span><span class="gem"></span><span class="sub">MIDGARD</span><span class="gem"></span><span class="rule"></span></div>
+        <div class="sub2">WORLD OF ICE</div>
+      </div>
+      <button id="btn-enter" class="rune-btn">ENTER</button>
+    </section>
+
+    <!-- 2) Влизане за координаторите: адрес за копиране + бутон ROLES -->
+    <section id="scr-join" class="scr hidden">
+      <header class="mini-logo">
+        <svg class="emblem" width="64" height="64" viewBox="0 0 240 240" role="img" aria-label="Argon emblem">
+          <defs><path id="ringJoin" d="M120,15 a105,105 0 1,1 -0.1,0"/></defs>
+          <circle cx="120" cy="120" r="115" fill="#0e1620" stroke="#9cc8e0" stroke-width="2"/>
+          <circle cx="120" cy="120" r="94" fill="none" stroke="#9cc8e0" stroke-width="1" opacity="0.55"/>
+          <text class="runes" fill="#cfe6f3"><textPath href="#ringJoin">ᚨᚱᚷᛟᚾ ᛫ ᛗᛁᛞᚷᚨᚱᛞ ᛫ ᚨᚱᚷᛟᚾ ᛫ ᛗᛁᛞᚷᚨᚱᛞ ᛫</textPath></text>
+          <g stroke="#ddeff8" stroke-linecap="round" fill="none"><g transform="rotate(0 120 120)"><line x1="120" y1="120" x2="120" y2="36" stroke-width="5"/><line x1="120" y1="68" x2="104" y2="54" stroke-width="3"/><line x1="120" y1="68" x2="136" y2="54" stroke-width="3"/><line x1="120" y1="48" x2="110" y2="40" stroke-width="2.5"/><line x1="120" y1="48" x2="130" y2="40" stroke-width="2.5"/></g><g transform="rotate(60 120 120)"><line x1="120" y1="120" x2="120" y2="36" stroke-width="5"/><line x1="120" y1="68" x2="104" y2="54" stroke-width="3"/><line x1="120" y1="68" x2="136" y2="54" stroke-width="3"/><line x1="120" y1="48" x2="110" y2="40" stroke-width="2.5"/><line x1="120" y1="48" x2="130" y2="40" stroke-width="2.5"/></g><g transform="rotate(120 120 120)"><line x1="120" y1="120" x2="120" y2="36" stroke-width="5"/><line x1="120" y1="68" x2="104" y2="54" stroke-width="3"/><line x1="120" y1="68" x2="136" y2="54" stroke-width="3"/><line x1="120" y1="48" x2="110" y2="40" stroke-width="2.5"/><line x1="120" y1="48" x2="130" y2="40" stroke-width="2.5"/></g><g transform="rotate(180 120 120)"><line x1="120" y1="120" x2="120" y2="36" stroke-width="5"/><line x1="120" y1="68" x2="104" y2="54" stroke-width="3"/><line x1="120" y1="68" x2="136" y2="54" stroke-width="3"/><line x1="120" y1="48" x2="110" y2="40" stroke-width="2.5"/><line x1="120" y1="48" x2="130" y2="40" stroke-width="2.5"/></g><g transform="rotate(240 120 120)"><line x1="120" y1="120" x2="120" y2="36" stroke-width="5"/><line x1="120" y1="68" x2="104" y2="54" stroke-width="3"/><line x1="120" y1="68" x2="136" y2="54" stroke-width="3"/><line x1="120" y1="48" x2="110" y2="40" stroke-width="2.5"/><line x1="120" y1="48" x2="130" y2="40" stroke-width="2.5"/></g><g transform="rotate(300 120 120)"><line x1="120" y1="120" x2="120" y2="36" stroke-width="5"/><line x1="120" y1="68" x2="104" y2="54" stroke-width="3"/><line x1="120" y1="68" x2="136" y2="54" stroke-width="3"/><line x1="120" y1="48" x2="110" y2="40" stroke-width="2.5"/><line x1="120" y1="48" x2="130" y2="40" stroke-width="2.5"/></g></g>
+          <polygon points="120,78 156,99 156,141 120,162 84,141 84,99" fill="#0e1620" stroke="#9cc8e0" stroke-width="2.5"/>
+          <g class="ansuz" stroke="#e8964a" stroke-width="9" stroke-linecap="square" fill="none"><line x1="111" y1="96" x2="111" y2="146"/><line x1="111" y1="98" x2="134" y2="113"/><line x1="111" y1="118" x2="134" y2="133"/></g>
+        </svg>
+        <div><div class="wordmark sm">ARGON</div><div class="sub-sm">MIDGARD · WORLD OF ICE</div></div>
+      </header>
+      <div class="join-grid">
+        <div class="panel">
+          <h3>Spirits of the clan</h3>
+          <p>Open this address in a browser on your computer and choose your role.</p>
+          <div class="link-box"><span id="join-url">Connecting…</span><button id="btn-copy" class="copy-btn">Copy</button></div>
+        </div>
+        <div class="side">
+          <button id="btn-roles" class="rune-btn">ROLES</button>
+          <p id="missing" class="status">Waiting for: Woodcutter, Stonemason, Hunter, Blacksmith</p>
+        </div>
+      </div>
+      <p class="dev">Developers: <button id="btn-desktop" class="text-btn">Test without headset</button></p>
+    </section>
+
+    <!-- 3) Ролите: свободните светят в цвета си, заетите угасват -->
+    <section id="scr-roles" class="scr hidden">
+      <header class="mini-logo">
+        <svg class="emblem" width="64" height="64" viewBox="0 0 240 240" role="img" aria-label="Argon emblem">
+          <defs><path id="ringRoles" d="M120,15 a105,105 0 1,1 -0.1,0"/></defs>
+          <circle cx="120" cy="120" r="115" fill="#0e1620" stroke="#9cc8e0" stroke-width="2"/>
+          <circle cx="120" cy="120" r="94" fill="none" stroke="#9cc8e0" stroke-width="1" opacity="0.55"/>
+          <text class="runes" fill="#cfe6f3"><textPath href="#ringRoles">ᚨᚱᚷᛟᚾ ᛫ ᛗᛁᛞᚷᚨᚱᛞ ᛫ ᚨᚱᚷᛟᚾ ᛫ ᛗᛁᛞᚷᚨᚱᛞ ᛫</textPath></text>
+          <g stroke="#ddeff8" stroke-linecap="round" fill="none"><g transform="rotate(0 120 120)"><line x1="120" y1="120" x2="120" y2="36" stroke-width="5"/><line x1="120" y1="68" x2="104" y2="54" stroke-width="3"/><line x1="120" y1="68" x2="136" y2="54" stroke-width="3"/><line x1="120" y1="48" x2="110" y2="40" stroke-width="2.5"/><line x1="120" y1="48" x2="130" y2="40" stroke-width="2.5"/></g><g transform="rotate(60 120 120)"><line x1="120" y1="120" x2="120" y2="36" stroke-width="5"/><line x1="120" y1="68" x2="104" y2="54" stroke-width="3"/><line x1="120" y1="68" x2="136" y2="54" stroke-width="3"/><line x1="120" y1="48" x2="110" y2="40" stroke-width="2.5"/><line x1="120" y1="48" x2="130" y2="40" stroke-width="2.5"/></g><g transform="rotate(120 120 120)"><line x1="120" y1="120" x2="120" y2="36" stroke-width="5"/><line x1="120" y1="68" x2="104" y2="54" stroke-width="3"/><line x1="120" y1="68" x2="136" y2="54" stroke-width="3"/><line x1="120" y1="48" x2="110" y2="40" stroke-width="2.5"/><line x1="120" y1="48" x2="130" y2="40" stroke-width="2.5"/></g><g transform="rotate(180 120 120)"><line x1="120" y1="120" x2="120" y2="36" stroke-width="5"/><line x1="120" y1="68" x2="104" y2="54" stroke-width="3"/><line x1="120" y1="68" x2="136" y2="54" stroke-width="3"/><line x1="120" y1="48" x2="110" y2="40" stroke-width="2.5"/><line x1="120" y1="48" x2="130" y2="40" stroke-width="2.5"/></g><g transform="rotate(240 120 120)"><line x1="120" y1="120" x2="120" y2="36" stroke-width="5"/><line x1="120" y1="68" x2="104" y2="54" stroke-width="3"/><line x1="120" y1="68" x2="136" y2="54" stroke-width="3"/><line x1="120" y1="48" x2="110" y2="40" stroke-width="2.5"/><line x1="120" y1="48" x2="130" y2="40" stroke-width="2.5"/></g><g transform="rotate(300 120 120)"><line x1="120" y1="120" x2="120" y2="36" stroke-width="5"/><line x1="120" y1="68" x2="104" y2="54" stroke-width="3"/><line x1="120" y1="68" x2="136" y2="54" stroke-width="3"/><line x1="120" y1="48" x2="110" y2="40" stroke-width="2.5"/><line x1="120" y1="48" x2="130" y2="40" stroke-width="2.5"/></g></g>
+          <polygon points="120,78 156,99 156,141 120,162 84,141 84,99" fill="#0e1620" stroke="#9cc8e0" stroke-width="2.5"/>
+          <g class="ansuz" stroke="#e8964a" stroke-width="9" stroke-linecap="square" fill="none"><line x1="111" y1="96" x2="111" y2="146"/><line x1="111" y1="98" x2="134" y2="113"/><line x1="111" y1="118" x2="134" y2="133"/></g>
+        </svg>
+        <div><div class="wordmark sm">ARGON</div><div class="sub-sm">MIDGARD · WORLD OF ICE</div></div>
+      </header>
+      <h3 class="roles-title">Roles</h3>
+      <div id="role-grid" class="role-grid"></div>
+      <p class="muted center">Every spirit takes one role. VR starts when all four are here.</p>
+      <button id="btn-back" class="text-btn back">‹ Back</button>
+    </section>
+  </div>
+  <div id="desktop-help" class="hidden">Drag = look around · Click = select / teleport · Q / E = turn</div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

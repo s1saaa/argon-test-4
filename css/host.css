@@ -1,0 +1,69 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: system-ui, sans-serif; color: #e8e2d4; }
+canvas { display: block; }
+.hidden { display: none !important; }
+
+/* ===== НАЧАЛНИТЕ ЕКРАНИ (стилът на логото „Ice & Ember“) ===== */
+:root { --night: #0b1118; --plate: #0e1620; --ice: #ddeff8; --ice2: #9cc8e0; --ice3: #5e8fae; --ember: #e8964a; --text: #cfe6f3; --muted: #8ea7ba; }
+#lobby { position: fixed; inset: 0; z-index: 10; background: var(--night); color: var(--text); font-family: Inter, system-ui, sans-serif; overflow-y: auto; }
+.scr { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 40px 24px; animation: scr-in 0.7s ease both; }
+@keyframes scr-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.emblem .runes { font-family: 'Noto Sans Runic', serif; font-size: 13px; letter-spacing: 5px; }
+.emblem .ansuz { filter: drop-shadow(0 0 7px rgba(232,150,70,0.7)); }
+
+/* логото */
+.logo { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.wordmark { font-family: Cinzel, 'Times New Roman', serif; font-weight: 900; font-size: clamp(64px, 11vw, 150px); letter-spacing: 0.14em; padding-left: 0.14em; line-height: 1;
+  background: linear-gradient(180deg, #fff 0%, var(--ice) 45%, #7fb0cf 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.wordmark.sm { font-size: 44px; }
+.sub-row { display: flex; align-items: center; gap: 20px; }
+.rule { width: clamp(40px, 10vw, 150px); height: 2px; background: var(--ice3); }
+.gem { width: 10px; height: 10px; background: var(--ember); transform: rotate(45deg); }
+.sub { font-family: Cinzel, serif; font-weight: 700; font-size: clamp(24px, 3.6vw, 44px); letter-spacing: 0.42em; padding-left: 0.42em; line-height: 1; }
+.sub2 { font-family: Cinzel, serif; font-weight: 600; font-size: clamp(14px, 2vw, 24px); letter-spacing: 0.62em; padding-left: 0.62em; color: var(--ice2); line-height: 1; }
+.sub-sm { font-family: Cinzel, serif; font-weight: 600; font-size: 14px; letter-spacing: 0.38em; color: var(--ice2); margin-top: 6px; }
+
+/* бутоните */
+.rune-btn { position: relative; font-family: Cinzel, serif; font-weight: 700; font-size: 20px; letter-spacing: 0.5em; padding: 16px 44px 16px calc(44px + 0.5em); min-height: 56px;
+  color: var(--ice); background: rgba(14,22,32,0.8); border: 1.5px solid var(--ice3); border-radius: 2px; cursor: pointer; transition: color .25s, border-color .25s, box-shadow .25s; }
+.rune-btn::before, .rune-btn::after { content: ''; position: absolute; top: 50%; width: 8px; height: 8px; background: var(--ember); transform: translateY(-50%) rotate(45deg); }
+.rune-btn::before { left: -5px; } .rune-btn::after { right: -5px; }
+.rune-btn:hover, .rune-btn:focus-visible { color: #fff; border-color: var(--ember); box-shadow: 0 0 22px rgba(232,150,70,0.35); outline: none; }
+.text-btn { background: none; border: none; padding: 4px 2px; color: var(--ice2); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.text-btn:hover { color: #fff; }
+
+/* екран 2 */
+.mini-logo { display: flex; align-items: center; gap: 16px; }
+.join-grid { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: center; width: min(1000px, 100%); }
+.panel { flex: 1 1 460px; max-width: 580px; background: var(--plate); border: 1px solid #22313f; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+.panel h3, .roles-title { font-family: Cinzel, serif; font-weight: 700; font-size: 22px; letter-spacing: 0.2em; color: var(--ice); margin: 0; }
+.panel p { margin: 0; line-height: 1.5; }
+.link-box { display: flex; align-items: center; gap: 10px; background: #0a0f15; border: 1px solid var(--ice3); padding: 10px 10px 10px 14px; }
+#join-url { flex: 1; font-size: 14px; color: var(--ice); word-break: break-all; }
+.copy-btn { font-family: Cinzel, serif; font-weight: 700; letter-spacing: 0.2em; font-size: 13px; color: var(--night); background: var(--ice2); border: none; padding: 10px 16px; min-height: 44px; cursor: pointer; }
+.copy-btn:hover { background: #fff; }
+.copy-btn.done { background: var(--ember); }
+.side { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.status { margin: 0; font-size: 14px; color: var(--muted); max-width: 260px; text-align: center; line-height: 1.5; }
+.status.ready { color: var(--ember); font-weight: 600; }
+.muted { color: var(--muted); font-size: 14px; margin: 0; }
+.center { text-align: center; }
+.dev { position: fixed; right: 24px; bottom: 18px; margin: 0; font-size: 13px; color: var(--muted); }
+
+/* екран 3: ролите */
+.role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; width: min(980px, 100%); }
+.role { --c: #fff; background: var(--plate); border: 1.5px solid var(--c); padding: 22px 20px; display: flex; flex-direction: column; gap: 8px; min-height: 190px;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--c) 45%, transparent), inset 0 0 22px color-mix(in srgb, var(--c) 14%, transparent); animation: role-glow 2.6s ease-in-out infinite; }
+@keyframes role-glow { 50% { box-shadow: 0 0 30px color-mix(in srgb, var(--c) 60%, transparent), inset 0 0 26px color-mix(in srgb, var(--c) 20%, transparent); } }
+.role .name { font-family: Cinzel, serif; font-weight: 700; font-size: 22px; letter-spacing: 0.12em; color: var(--c); }
+.role .spirit { font-family: Cinzel, serif; font-size: 14px; letter-spacing: 0.2em; color: var(--ice2); }
+.role .desc { font-size: 14px; line-height: 1.5; color: var(--text); flex: 1; }
+.role .state { font-family: Cinzel, serif; font-weight: 700; font-size: 12px; letter-spacing: 0.3em; color: var(--c); }
+.role.taken { border-color: #2a3540; box-shadow: none; animation: none; opacity: 0.45; filter: grayscale(0.85); }
+.role.taken .name, .role.taken .state { color: #8a96a2; }
+.back { margin-top: -6px; }
+
+/* бутонът за VR (от three.js) в стила на логото */
+#VRButton { font-family: Cinzel, serif !important; font-weight: 700 !important; letter-spacing: 0.3em !important; font-size: 15px !important; background: rgba(14,22,32,0.9) !important;
+  border: 1.5px solid var(--ember) !important; color: #fff !important; border-radius: 2px !important; opacity: 1 !important; padding: 14px 26px !important; width: auto !important; left: 50% !important; transform: translateX(-50%); bottom: 28px !important; z-index: 20 !important; box-shadow: 0 0 22px rgba(232,150,70,0.35); }
+#desktop-help { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 5; font-size: 13px; background: rgba(0,0,0,0.5); padding: 6px 12px; border-radius: 6px; }
